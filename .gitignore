@@ -1,0 +1,33 @@
+# Build output
+target/
+build/
+dist/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+
+# Node (future frontend)
+node_modules/
+
+# Logs and crash dumps
+*.log
+hs_err_pid*
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json

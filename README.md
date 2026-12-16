@@ -427,6 +427,12 @@ scripts/    PowerShell scripts to run, build and verify
 Dockerfile  Multi-stage production image
 ```
 
+## AI-assisted development
+
+This project was built with substantial help from Claude Code, Anthropic's AI coding assistant, which generated much
+of the code, tests and documentation from my requirements. I set the requirements and business rules, reviewed the
+plans and ran the verification against my own database.
+
 ## Author
 
 Ratheesh Kumar, B.E. Computer Science and Engineering (IoT).

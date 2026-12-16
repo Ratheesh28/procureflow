@@ -1,5 +1,7 @@
 package com.procureflow.entity;
 
+import java.util.Locale;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -51,10 +53,15 @@ public class User {
 
     public User(String fullName, String email, String passwordHash, Role role, Department department) {
         this.fullName = fullName;
-        this.email = email;
+        this.email = normaliseEmail(email);
         this.passwordHash = passwordHash;
         this.role = role;
         this.department = department;
+    }
+
+    /** Emails are stored and looked up in one form, so capitals and stray spaces do not matter. */
+    public static String normaliseEmail(String email) {
+        return email == null ? null : email.trim().toLowerCase(Locale.ROOT);
     }
 
     public Long getId() {
@@ -74,7 +81,7 @@ public class User {
     }
 
     public void setEmail(String email) {
-        this.email = email;
+        this.email = normaliseEmail(email);
     }
 
     public String getPasswordHash() {

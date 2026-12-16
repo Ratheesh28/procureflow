@@ -1,0 +1,22 @@
+# Everything is left out unless the Dockerfile needs it, so secrets, reports and local files cannot slip in.
+*
+
+!backend/mvnw
+!backend/pom.xml
+!backend/.mvn
+!backend/src
+backend/src/test
+
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/public
+!frontend/src
+frontend/src/test
+
+**/.env
+**/.env.*
+**/*.log
+**/*.local
+**/application-local.*

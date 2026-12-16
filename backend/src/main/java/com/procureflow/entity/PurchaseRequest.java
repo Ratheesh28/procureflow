@@ -19,6 +19,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
@@ -72,6 +73,7 @@ public class PurchaseRequest {
      */
     @OneToMany(mappedBy = "purchaseRequest", cascade = { CascadeType.PERSIST, CascadeType.MERGE },
             orphanRemoval = true)
+    @OrderBy("id")
     private List<PurchaseRequestItem> items = new ArrayList<>();
 
     /** Required by JPA. */
@@ -105,7 +107,16 @@ public class PurchaseRequest {
         items.remove(item);
     }
 
-    /** Read-only view: change items through addItem and removeItem. */
+    public void clearItems() {
+        items.clear();
+    }
+
+    /** Needed when only the items change, which on its own would not update this row. */
+    public void markUpdated() {
+        onUpdate();
+    }
+
+    /** Read-only view: change items through addItem, removeItem and clearItems. */
     public List<PurchaseRequestItem> getItems() {
         return Collections.unmodifiableList(items);
     }

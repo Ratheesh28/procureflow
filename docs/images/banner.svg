@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">ProcureFlow: Smarter procurement. Controlled spending.</title>
+  <desc id="desc">Approval route from an employee's request, to the manager, to finance above INR 10,000, to the committed budget.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E2350"/>
+      <stop offset="0.5" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#0C2F35"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D9488"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+
+  <g transform="translate(64 62) scale(1.0625)">
+    <rect width="64" height="64" rx="16" fill="#0B1222" stroke="#33415C"/>
+    <path d="M14 40c8 0 10-16 18-16s10 16 18 16" fill="none" stroke="url(#mark)" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="50" cy="40" r="5" fill="#16A34A"/>
+    <circle cx="14" cy="40" r="3.5" fill="#F8FAFC"/>
+  </g>
+
+  <g font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="152" y="109" font-size="48" font-weight="600" fill="#F8FAFC">Procure<tspan fill="#5EEAD4" font-weight="700">Flow</tspan></text>
+    <text x="64" y="188" font-size="34" font-weight="700" fill="#F8FAFC">Smarter procurement.</text>
+    <text x="64" y="230" font-size="34" font-weight="700" fill="url(#accent)">Controlled spending.</text>
+    <text x="64" y="272" font-size="16" fill="#94A3B8">Purchase approvals and department budgets</text>
+
+    <g fill="none" stroke="url(#accent)" stroke-width="3">
+      <path d="M674 178C724 178 746 132 796 132"/>
+      <path d="M848 132C898 132 920 178 970 178"/>
+      <path d="M1022 178C1072 178 1094 132 1144 132"/>
+    </g>
+    <g fill="#16223B" stroke="#3B4A6B" stroke-width="1.5">
+      <circle cx="648" cy="178" r="26"/>
+      <circle cx="822" cy="132" r="26"/>
+      <circle cx="996" cy="178" r="26"/>
+      <circle cx="1170" cy="132" r="26"/>
+    </g>
+    <g fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M640 167h11l6 6v16h-17zM644 178h9M644 183h9"/>
+      <path d="M822 130a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM811 144c2-8 8-10 11-10s9 2 11 10"/>
+      <path d="M983 172l13-8 13 8zM987 176v10M996 176v10M1005 176v10M983 190h26"/>
+      <path d="M1160 132l7 7 14-14" stroke="#4ADE80" stroke-width="3"/>
+    </g>
+    <g text-anchor="middle" font-size="15" font-weight="600" fill="#E2E8F0">
+      <text x="648" y="226">Employee</text>
+      <text x="822" y="180">Manager</text>
+      <text x="996" y="226">Finance</text>
+      <text x="1170" y="180">Budget</text>
+    </g>
+    <g text-anchor="middle" font-size="12.5" fill="#94A3B8">
+      <text x="648" y="245">raises a request</text>
+      <text x="822" y="199">reviews it</text>
+      <text x="996" y="245">above INR 10,000</text>
+      <text x="1170" y="199">committed once</text>
+    </g>
+  </g>
+</svg>

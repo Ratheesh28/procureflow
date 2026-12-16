@@ -31,3 +31,27 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Screenshots taken against a stand-in mock API: not the real application, so not published
+docs/screenshots/mock/
+
+# Browser test output (it can contain page content)
+test-results/
+playwright-report/
+
+# Keys and certificates
+*.p12
+*.pfx
+*.jks
+*.pem
+*.key
+
+# Filled-in database scripts and database dumps
+*.local.sql
+*.dump
+*.sql.gz
+backups/
+
+# Local Postman workspace files
+.postman/
+postman/

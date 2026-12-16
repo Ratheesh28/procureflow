@@ -251,7 +251,7 @@ later, Git.
 ### 1. Clone
 
 ```powershell
-git clone <repository-url> ProcureFlow
+git clone https://github.com/Ratheesh28/procureflow.git ProcureFlow
 ```
 
 ### 2. Create the database and a limited user (once)

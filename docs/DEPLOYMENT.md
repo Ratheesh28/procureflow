@@ -1,6 +1,6 @@
 # Deploying ProcureFlow on Railway
 
-Status on 2026-12-17: **prepared, not yet deployed.** No cloud resource has been created. See
+Status on 2026-12-26: **deployed** at <https://procureflow-app-production.up.railway.app>. See
 [What has and has not been verified](#what-has-and-has-not-been-verified) before you start.
 
 Railway facts below were read from Railway's documentation on 2026-12-16. Prices, limits and menu names change;
@@ -75,6 +75,24 @@ is lost on redeploy. Plan limits for volume size: Free and Trial 0.5 GB, Hobby 5
 ([plans](https://docs.railway.com/pricing/plans)).
 
 ## 4. Initialise the database (once)
+
+**How the live database was set up (2026-12-26):** the SSH tunnel described below did not work (Railway refused to
+forward a port for `--tunnel-only`, and SSH does not wake a sleeping service). Instead, the files in
+[deploy/db-bootstrap](../deploy/db-bootstrap) were run once inside Railway, which reaches MySQL over the private network:
+
+1. Copy `backend/db/schema.sql` next to the Dockerfile and `bootstrap.sh` in an empty folder.
+2. On the application service set `DB_PASSWORD` to a generated value (letters and digits), and add temporary
+   references `BOOTSTRAP_DB_HOST`, `BOOTSTRAP_DB_PORT`, `BOOTSTRAP_DB_NAME` and `BOOTSTRAP_ROOT_PASSWORD`
+   (`${{MySQL.MYSQLHOST}}`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLPASSWORD`), with `--skip-deploys`.
+3. For the demo accounts run `scripts/railway-create-accounts.ps1`. It asks for the addresses and passwords and
+   stores only the addresses and BCrypt hashes, in two more temporary variables.
+4. `railway up <folder> --path-as-root --service procureflow-app`, then read the deployment log for
+   `PF_BOOTSTRAP_OK`. The deployment is marked failed because it has no web server; the running application stays.
+5. Delete the temporary variables (root password first) and remove that deployment.
+
+The job applies the schema only to an empty database, stops on a partial one and deletes nothing. The live accounts
+were created by an earlier version with fixed addresses; the version that reads them from a variable has been tested
+against a local MySQL 8.0 only. The manual method below has not been used.
 
 Connect through an SSH tunnel, which is encrypted and needs no public database address
 ([railway connect](https://docs.railway.com/cli/connect)). The first time, the CLI asks to register an SSH key.
@@ -281,9 +299,18 @@ Verified on the development machine (Windows):
   sign-in limit message appears after five failures; no Content Security Policy violations in the browser.
 - 2026-12-16: `npm audit` found 0 vulnerabilities; OSV listed none for the 94 backend runtime libraries.
 
+Verified on Railway, 2026-12-26:
+
+- The Docker image built from `main` and started with the `prod` profile (27 to 47 seconds).
+- MySQL 9.7.4: seven tables with the expected keys, constraints and indexes; Hibernate `validate` passed.
+- `procureflow_app` has only SELECT, INSERT, UPDATE and DELETE and connects over TLS.
+- Public site: HTTPS and HSTS, redirect from http, security headers, `Secure`/`HttpOnly`/`SameSite=Lax` cookie, 403
+  without a CSRF token, 401 for anonymous API calls, page refresh on application routes, assets and fonts, readiness.
+- Both services sleep when idle. The first request after sleeping took 46 seconds and answered 502 once.
+- Memory just after start: application about 430 MB of 512 MB, MySQL about 315 MB.
+- The author reports having verified the live application manually (the individual steps were not recorded).
+
 **Not yet verified:**
 
-- The Docker image has **not been built or run** (Docker is not installed). Its build steps were replayed on Windows
-  from a clean copy of the files the image receives.
-- The SQL scripts under `backend/db/production/`, and everything on Railway itself.
-- Memory under load and inside a Linux container.
+- The SQL scripts under `backend/db/production/`.
+- Memory under load, and how long the Free plan credit lasts.

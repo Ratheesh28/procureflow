@@ -52,14 +52,14 @@ Schema management: handwritten SQL in `backend/db/schema.sql`, applied manually 
 **Before any public deployment:** follow `docs/DEPLOYMENT.md`; no shared demo accounts, never publish a privileged password.
 
 ## Production (deployment preparation)
-- Target: one Railway project, two services (this app from the `Dockerfile`, MySQL on the private network). Not deployed; creating cloud resources needs the author. Docs: `README.md`, `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/DEPLOYMENT.md`; keep them in step with the code. No `railway.json` (deprecated by Railway); settings are made in the dashboard. Guide: `docs/DEPLOYMENT.md`.
+- Target: one Railway project, two services (this app from the `Dockerfile`, MySQL on the private network). **Deployed 2026-12-26:** https://procureflow-app-production.up.railway.app (service `procureflow-app`, auto-deploys on push to `main`). Database work goes through `deploy/db-bootstrap/` over the private network, not SSH (see `docs/DEPLOYMENT.md` step 4). Creating or changing cloud resources needs the author. Docs: `README.md`, `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/DEPLOYMENT.md`; keep them in step with the code. No `railway.json` (deprecated by Railway); settings are made in the dashboard. Guide: `docs/DEPLOYMENT.md`.
 - Profile `prod` (`application-prod.properties`): `ProductionSettingsCheck` (registered in `main`) refuses missing/unsafe settings; Secure cookie; `server.port=${PORT:8080}`; Tomcat reads `X-Real-IP` / `X-Forwarded-Proto` from private addresses only. Default profile ignores forwarding headers. Seeding stays impossible in prod.
 - Same origin: Maven profile `production` copies `frontend/dist` into the JAR with a copy-resources step (a `<resources>` entry in a profile drops `application.properties`). `WebConfig.PAGE_ROUTES` lists the React routes: add a route there when adding a page. `/api/**`, unknown paths and missing assets are never answered with index.html.
 - Security: CSP without `unsafe-inline` (no inline `<script>`/`<style>` or `style="..."` markup; React style props are fine), no-referrer, Permissions-Policy, HSTS on HTTPS. Public: built files, page routes, `GET /api/auth/csrf`, `GET /actuator/health/readiness`.
 - Sign-in limit: `LoginRateLimiter` + `LoginRateLimitFilter` (in-memory, bounded; per client+email 5 and per client 30 per 15 min; successes not counted; 429 + Retry-After). No per-email-only counter (no lockout of others).
 - Accounts: `backend/db/production/*.sql`; hashes from `scripts/new-password-hash.ps1` (`PasswordHashTool`, run from the JAR).
 - `run-fullstack-verification.ps1 -Production`: builds the JAR, runs it with `prod` over local HTTPS on the `_test` database, runs the e2e tests plus `e2e/production.spec.js`. Demo users must already exist there.
-- Verified 2026-12-17: `-Production` browser run 32/32 (packaged JAR, `prod`, HTTPS, `_test` database); 223 backend tests that need no database pass; 91 Vitest, lint, build. No saved report for the latest full Maven or API verification runs, so record no counts for them until the author gives the summary lines. **Not verified:** Docker build, the production SQL scripts, Railway.
+- Verified 2026-12-17: `-Production` browser run 32/32 (packaged JAR, `prod`, HTTPS, `_test` database); 223 backend tests that need no database pass; 91 Vitest, lint, build. No saved report for the latest full Maven or API verification runs, so record no counts for them until the author gives the summary lines. Verified on Railway 2026-12-26: Docker build, start-up, readiness, public HTTPS security and routing checks. The author reports manual verification of the live application (steps not itemised). **Not verified:** the `backend/db/production` SQL scripts.
 
 ## Purchase requests
 - `/api/requests`: `POST`, `GET`, `GET /{id}`, `PUT /{id}`, `POST /{id}/submit`, `GET /{id}/history`. Details and examples in README.
@@ -118,7 +118,7 @@ Schema management: handwritten SQL in `backend/db/schema.sql`, applied manually 
 - [x] 4. Purchase request management: create, edit, view, submit (full Maven suite passed on the author's machine: 109 tests, 0 skipped)
 - [ ] 5. Approval workflow and budget management: implemented, awaiting mentor verification. Maven verified (220 passed). The API verification must be rerun after the header fix (`.\scripts\run-api-verification.ps1`).
 - [ ] 6. Frontend and integration: implemented; author reported 28/28 Playwright and 5/5 screenshots on the real stack. Lint clean, 91 Vitest tests, build succeeds.
-- [ ] 7. Production readiness and Railway preparation: implemented; `-Production` browser run passed; Docker build and deployment not verified. Features are frozen.
+- [ ] 7. Production readiness and Railway preparation: deployed; the author reports manual verification of the live application. Features are frozen.
 - Later milestones: to be defined with the author.
 
 ## Frontend

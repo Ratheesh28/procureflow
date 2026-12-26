@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/MySQL-8-00618a?logo=mysql&logoColor=white" alt="MySQL 8">
   <img src="https://img.shields.io/badge/Vitest-91%20passed-2ea44f" alt="Vitest: 91 passed">
   <img src="https://img.shields.io/badge/Playwright%20(packaged%20JAR)-32%20passed-2ea44f" alt="Playwright against the packaged JAR: 32 passed">
-  <img src="https://img.shields.io/badge/deployment-pending-lightgrey" alt="Deployment pending">
+  <a href="https://procureflow-app-production.up.railway.app"><img src="https://img.shields.io/badge/live%20demo-Railway-2ea44f" alt="Live demo on Railway"></a>
 </p>
 
 ProcureFlow is a full-stack **purchase request approval and department budget system**. Employees raise requests,
@@ -17,6 +17,10 @@ managers and finance approve them in the right order, and a department's budget 
 **never overspent**, even when two approvals arrive at the same moment.
 
 It is an individual portfolio project built with Java, Spring Boot, MySQL and React.
+
+**Live:** [procureflow-app-production.up.railway.app](https://procureflow-app-production.up.railway.app). It runs on Railway's Free plan and sleeps when idle,
+so the first visit can take about 45 seconds and may show an error once; reload the page. Demo accounts are not
+published.
 
 **Contents:** [Problem](#the-problem) · [Highlights](#highlights) · [Roles](#features-by-role) ·
 [Screenshots](#screenshots) · [Architecture](#architecture) · [Workflow](#approval-workflow) ·
@@ -138,7 +142,7 @@ flowchart LR
         V -->|"proxies /api"| S1["Spring Boot :8080"]
         S1 --> M1[("Local MySQL")]
     end
-    subgraph PROD["Production (prepared, not yet deployed)"]
+    subgraph PROD["Production (Railway)"]
         B2["Browser"] -->|"HTTPS"| S2["Docker container:<br/>Spring Boot serves React build + API"]
         S2 -->|"private network"| M2[("MySQL service")]
     end
@@ -226,7 +230,7 @@ keys that refuse to delete referenced rows. Columns and indexes are listed in
 | Testing | JUnit, Mockito, MockMvc, Vitest, Testing Library, Playwright | See [Testing](#testing) |
 | Scripting | PowerShell | Run and verification scripts |
 | Container | Docker (multi-stage) | Packaging for deployment |
-| Hosting | Railway (planned) | Application and MySQL services |
+| Hosting | Railway | Application and MySQL services |
 
 ## API overview
 
@@ -378,7 +382,7 @@ what they started. Frontend checks, from `frontend/`: `npm run lint`, `npm test`
 
 ## Deployment
 
-**Cloud deployment is pending; there is no live link.** The prepared design is:
+The application is deployed at [procureflow-app-production.up.railway.app](https://procureflow-app-production.up.railway.app):
 
 ```mermaid
 flowchart LR
@@ -386,8 +390,16 @@ flowchart LR
     A -->|"private network"| M[("Railway MySQL service<br/>persistent volume")]
 ```
 
-The Docker image has not yet been built locally (Docker is not installed on the development machine), and the SQL
-scripts for production accounts have not yet been run. The full guide, including users, backups and cost, is in
+Railway builds the Docker image from the `main` branch. MySQL has no public address; the tables, the restricted
+database user and the demo accounts were created by a one-off job inside Railway's private network
+([deploy/db-bootstrap](deploy/db-bootstrap/bootstrap.sh)).
+
+Checked on the live site on 2026-12-26: HTTPS with HSTS, a `Secure` `HttpOnly` session cookie, refusal of requests
+without a CSRF token and of anonymous API calls, page refresh on application routes, all scripts, styles and fonts,
+and the database readiness check. The author has also verified the live application manually.
+
+**Free plan limits:** the services sleep when idle (slow first visit, and everyone signs in again), the application
+uses about 430 MB of its 512 MB, and the monthly credit is small. The full guide is in
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Security
